@@ -92,6 +92,19 @@
   .btn.solid { background: var(--red); border-color: var(--red); color: #fff; }
   .btn.solid:hover { background: #6f140c; color: #fff; }
 
+  /* MailerLite form */
+  .ml-block-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; margin-top: 28px; }
+  .ml-form-formContent { flex: 1 1 240px; min-width: 0; }
+  .ml-form-formContent input { width: 100%; }
+  .ml-form-recaptcha { flex: 1 1 100%; }
+  .ml-error input { border-color: #c00 !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  .ml-form-embedSubmitLoad { display: inline-block; width: 20px; height: 20px; }
+  .ml-form-embedSubmitLoad:after { content: " "; display: block; width: 11px; height: 11px; margin: 1px; border-radius: 50%; border: 4px solid #fff; border-color: #fff #fff #fff transparent; animation: ml-spin 1.2s linear infinite; }
+  @keyframes ml-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  .form-note { margin: 14px 0 0; font-size: 0.85rem; color: #666; }
+  .ml-form-successBody h3 { margin: 0 0 8px; color: var(--ink); font-weight: 400; font-size: 1.6rem; }
+
   /* Products */
   .product { display: grid; grid-template-columns: 300px 1fr auto; gap: 56px; align-items: center; padding: 56px 0; }
   .product h3 { margin: 0 0 6px; color: var(--ink); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; }
@@ -146,16 +159,46 @@
       <h2>Sign up for the ftp mailing list!</h2>
       <p>Be the first to hear about new books, launch dates and special offers. We&rsquo;ll only email when we have something worth sharing.</p>
 
-      <!-- EMAIL FORM
-           Replace everything between the START and END comments with the embed code
-           from your email service (MailerLite, Kit, Mailchimp...), so signups land in your list.
-           The form below is only a visual placeholder and does not collect emails yet. -->
-      <!-- START EMAIL EMBED -->
-      <form action="#" method="post">
-        <label for="email" class="sr" style="position:absolute;left:-9999px">Email address</label>
-        <input id="email" type="email" name="email" placeholder="Your email address" required>
-        <button class="btn solid" type="submit">Join the list</button>
-      </form>
+      <!-- START EMAIL EMBED (MailerLite) -->
+      <div id="mlb2-49487980" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-49487980">
+        <div class="ml-form-embedWrapper embedForm">
+          <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
+            <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2846288/forms/205929714141889639/subscribe" data-code="" method="post" target="_blank">
+              <div class="ml-form-formContent">
+                <div class="ml-form-fieldRow ml-last-item">
+                  <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                    <input aria-label="Email address" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="Your email address" autocomplete="email">
+                  </div>
+                </div>
+              </div>
+
+              <div class="ml-form-recaptcha ml-validate-required">
+                <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"></div>
+              </div>
+
+              <input type="hidden" name="ml-submit" value="1">
+
+              <div class="ml-form-embedSubmit">
+                <button type="submit" class="btn solid primary">Join the list</button>
+                <button disabled="disabled" style="display: none;" type="button" class="btn solid loading">
+                  <div class="ml-form-embedSubmitLoad"></div>
+                  <span class="sr-only">Loading...</span>
+                </button>
+              </div>
+
+              <input type="hidden" name="anticsrf" value="true">
+            </form>
+            <p class="form-note">By subscribing, you agree to receive emails from ftp publishing. You can unsubscribe at any time.</p>
+          </div>
+
+          <div class="ml-form-successBody row-success" style="display: none">
+            <div class="ml-form-successContent">
+              <h3>Thank you!</h3>
+              <p>You have successfully joined our mailing list.</p>
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- END EMAIL EMBED -->
     </div>
   </section>
@@ -223,5 +266,17 @@
   <footer>&copy; 2026 ftp publishing. All rights reserved.</footer>
 
 </div>
+<script>
+  function ml_webform_success_49487980() {
+    var $ = ml_jQuery || jQuery;
+    $('.ml-subscribe-form-49487980 .row-success').show();
+    $('.ml-subscribe-form-49487980 .row-form').hide();
+  }
+</script>
+<script src="https://www.google.com/recaptcha/api.js"></script>
+<script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>
+<script>
+  fetch("https://assets.mailerlite.com/jsonp/2846288/forms/205929714141889639/takel");
+</script>
 </body>
 </html>
